@@ -15,6 +15,8 @@ export const LIMITS = {
    */
   interview: { minSec: 8, maxSec: 600 },
   maxLabelChars: 80,
+  /** The recruiter's note on their review. */
+  maxReviewNoteChars: 1000,
 } as const;
 
 export type AudioKind = "enrollment" | "interview";

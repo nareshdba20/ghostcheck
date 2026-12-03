@@ -22,6 +22,9 @@ The concern level only goes up as signals are added: No concerns < Couldn't chec
 - It can't decide anything. A person reviews every flag.
 - It is only as good as the checks. Thresholds are starting values (see `config/thresholds.ts`).
 
+## The recruiter's review (requirement 7.4)
+Below the report, the recruiter marks the check "Reviewed: OK" or "Reviewed: concern", with an optional note. It is saved in the check's record and can be changed later. It is the only place a decision is recorded, and GhostCheck never fills it in itself. `POST /api/checks/<id>/review` accepts only those two outcomes, and only once the analysis has finished.
+
 ## Not in the hackathon build
-- The "Reviewed: OK" / "Reviewed: concern" buttons with a note (requirement 7.4).
 - A Bedrock-written summary.
+- Who reviewed (there are no accounts yet).

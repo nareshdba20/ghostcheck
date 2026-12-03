@@ -36,4 +36,14 @@ export interface CheckRecord {
   error?: string;
   enrollment: AudioInfo;
   interview: AudioInfo;
+  /** The recruiter's own decision after reviewing the report (requirement 7.4). */
+  review?: Review;
+}
+
+export type ReviewOutcome = "ok" | "concern";
+
+export interface Review {
+  outcome: ReviewOutcome;
+  note?: string;
+  reviewedAt: string;
 }

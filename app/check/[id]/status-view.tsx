@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { AnalysisResults, CheckRecord } from "../../../lib/check-types";
+import { ReviewPanel } from "./review-panel";
 import { TrustReport } from "./trust-report";
 
 const POLL_MS = 1500;
@@ -75,6 +76,7 @@ export function StatusView({ initial }: { initial: View }) {
           <p className="hint">The analysis finished but its results couldn’t be read. A person should review this one.</p>
         </section>
       )}
+      {(check.status === "done" || check.status === "error") && <ReviewPanel checkId={check.id} initial={check.review} />}
 
       <Link className="btn secondary" href="/check/new">Start another check</Link>
     </main>
