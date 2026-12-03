@@ -16,7 +16,7 @@ The full list below won't fit in one day. Build only this, in this order:
   - each flag with its reason and confidence
   - a plain summary from Bedrock Nova, or a template if time is short
 - [x] H. A Halloween-themed but clean UI. The "ghost" appears when a flag shows up.
-- [ ] I. Kiro features for judging. Technical implementation is worth 20% and scores how well Kiro was used.
+- [x] I. Kiro features for judging. Technical implementation is worth 20% and scores how well Kiro was used.
   - Add 2 or 3 agent hooks, for example: run the tests when a check file is saved, and update the README when the API changes.
   - Add property-based tests for the signal-combining logic. For example, a single weak signal must never produce "Needs review", and adding a signal never lowers the concern level.
   - Note what each Kiro feature did, for the write-up.

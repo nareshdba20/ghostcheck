@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Git guard: right account, files by name, no PDF",
+      "description": "Before any shell command, blocks git commits and pushes that would not go as nareshdba20 to git@github-personal:nareshdba20/ghostcheck.git, `git add -A` / `.` / `--all`, staging the rules PDF, and force-pushes. See .kiro/steering/git.md.",
+      "trigger": "PreToolUse",
+      "matcher": "([Pp]wsh|[Pp]ower[Ss]hell|[Bb]ash|[Ss]hell|[Cc]ommand|[Tt]erminal)",
+      "action": {
+        "type": "command",
+        "command": "node scripts/hooks/git-guard.mjs",
+        "timeout": 15
+      }
+    }
+  ]
+}

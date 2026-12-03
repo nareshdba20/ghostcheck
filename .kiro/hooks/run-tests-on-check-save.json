@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Run the tests when detection or report logic changes",
+      "description": "After a file in checks/, report/, config/ or worker/ is saved, Kiro runs the unit and property-based tests and fixes any failure before going on.",
+      "trigger": "PostFileSave",
+      "matcher": "(^|[\\\\/])(checks|report|config|worker)[\\\\/].+\\.ts$",
+      "action": {
+        "type": "agent",
+        "prompt": "A detection, report or threshold file was just saved. Run `npm test` now (unit and property-based tests, about 2 seconds) and `npm run typecheck`. If anything fails, fix the code, not the test, unless the test itself is wrong, and say which. Keep the product rules from .kiro/steering/product.md: never auto-reject, a single weak signal never makes 'Needs review', neutral wording only. If a threshold in config/thresholds.ts changed, update its comment with the data it was checked against."
+      }
+    }
+  ]
+}

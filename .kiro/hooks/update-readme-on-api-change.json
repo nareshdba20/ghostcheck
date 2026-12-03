@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Keep the README's API section in sync",
+      "description": "After an API route under app/api/ is saved, Kiro updates the API section of README.md to match.",
+      "trigger": "PostFileSave",
+      "matcher": "(^|[\\\\/])app[\\\\/]api[\\\\/].*route\\.ts$",
+      "action": {
+        "type": "agent",
+        "prompt": "An API route under app/api/ was just saved. Open README.md and make its \"API\" section match the routes exactly: method, path, what the body or query contains, what it returns, and the error status codes. Read every app/api/**/route.ts file, not just the saved one. Keep the existing style: one short entry per route, plain language. Change nothing else in the README."
+      }
+    }
+  ]
+}
