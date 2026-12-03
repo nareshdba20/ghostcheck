@@ -37,9 +37,15 @@ export const REAL_PERSON = {
   realAbove: 0,
   /** Requirement 5.2: flag only when this many scored windows in a row are "synthetic" (3 = about 12 s). */
   minRunWindows: 3,
-  /** A run this long, with an average below strongBelow, is "high" confidence. */
-  strongRunWindows: 5,
+  /**
+   * A synthetic stretch covering at least this many seconds, with an average below strongBelow, is "high".
+   * Measured in seconds, not windows, so it means the same when only every second window is scored.
+   * Checked on: 30 s of TTS in a 55 s interview (31 s, -6.5) and in a 71 s one (29 s, -5.7), both high.
+   */
+  strongRunSec: 20,
   strongBelow: -5,
+  /** For the score only: a run this many windows long counts as full strength. */
+  strongRunWindows: 5,
   /** A window is scored only if at least half of it is speech. */
   minSpeechFraction: 0.5,
   /** Audio longer than this (seconds) only has every second window scored, to halve the time. */
@@ -73,9 +79,15 @@ export const SAME_PERSON = {
   mismatchBelow: 0.25,
   /** Requirement 4.2: flag only when this many compared windows in a row are "mismatch" (4 = 20 s of audio). */
   minRunWindows: 4,
-  /** A run this long, with an average below strongBelow, is "high" confidence. */
-  strongRunWindows: 8,
+  /**
+   * A mismatch covering at least this many seconds, with an average below strongBelow, is "high" confidence.
+   * Checked on: a stand-in for a whole 41 s interview (25 s run, average 0.10) and a swap (27 s run, 0.10),
+   * both high. A borderline 20 s run stays "medium", which alone doesn't make a report "Needs review".
+   */
+  strongRunSec: 24,
   strongBelow: 0.15,
+  /** For the score only: a run this many windows long counts as full strength. */
+  strongRunWindows: 6,
 
   /** Requirement 4.3, mid-interview swap: each side of the change needs at least this many compared windows... */
   swapMinSideWindows: 3,

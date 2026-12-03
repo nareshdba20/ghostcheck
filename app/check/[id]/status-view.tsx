@@ -1,19 +1,12 @@
 "use client";
-// Shows where a check has got to, and a plain list of what each check found.
-// Task G replaces the results section with the full trust report (status, timeline, summary).
+// Shows where a check has got to while it runs, then the trust report.
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { formatTime } from "../../../checks/format";
 import type { AnalysisResults, CheckRecord } from "../../../lib/check-types";
+import { TrustReport } from "./trust-report";
 
 const POLL_MS = 1500;
 type View = CheckRecord & { results: AnalysisResults | null };
-
-const CHECK_NAMES: Record<string, string> = {
-  sameperson: "Same person (voice match)",
-  realperson: "Real person (synthetic voice)",
-  ownanswers: "Own answers",
-};
 
 export function StatusView({ initial }: { initial: View }) {
   const [check, setCheck] = useState(initial);
@@ -73,26 +66,15 @@ export function StatusView({ initial }: { initial: View }) {
         </section>
       )}
 
-      {check.status === "done" && check.results?.outputs.map((o) => (
-        <section className="card" key={o.check}>
-          <h2>{CHECK_NAMES[o.check] ?? o.check}</h2>
-          {o.couldntCheck ? (
-            <p className="hint"><strong>Couldn’t check.</strong> {o.couldntCheck}</p>
-          ) : o.signals.length === 0 ? (
-            <p className="hint">No concerns found.</p>
-          ) : (
-            o.signals.map((s, i) => (
-              <div key={i} className="flag">
-                <p>
-                  <strong>Needs review</strong> · {formatTime(s.startSec)}–{formatTime(s.endSec)} · confidence {s.confidence}
-                </p>
-                <p>{s.reason}</p>
-                <p className="hint">Could also be caused by: {s.innocentCauses.join(" ")}</p>
-              </div>
-            ))
-          )}
+      {check.status === "done" && check.results && (
+        <TrustReport checkId={check.id} results={check.results} interviewSec={check.interview.durationSec} />
+      )}
+      {check.status === "done" && !check.results && (
+        <section className="card">
+          <h2>Couldn’t check</h2>
+          <p className="hint">The analysis finished but its results couldn’t be read. A person should review this one.</p>
         </section>
-      ))}
+      )}
 
       <Link className="btn secondary" href="/check/new">Start another check</Link>
     </main>

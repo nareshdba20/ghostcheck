@@ -10,12 +10,12 @@ The full list below won't fit in one day. Build only this, in this order:
 - [x] D. Same-person check: ECAPA embeddings in 8-second windows, compared with the enrollment, with several windows in a row needed before flagging. Also flag a swap point.
 - [x] E. Real-person check: AASIST3 synthetic-voice scores in 4-second windows, with several in a row needed before flagging.
 - [ ] F. SKIPPED for the hackathon (no AWS credentials). Own-answers check (if time allows): Amazon Transcribe word timings, then an even-delay check on answer starts.
-- [ ] G. Trust report page:
+- [x] G. Trust report page (summary from a template; no Bedrock without AWS credentials):
   - status "No concerns", "Needs review" or "Couldn't check"
   - a timeline bar showing where each flag happens
   - each flag with its reason and confidence
   - a plain summary from Bedrock Nova, or a template if time is short
-- [ ] H. A Halloween-themed but clean UI. The "ghost" appears when a flag shows up.
+- [x] H. A Halloween-themed but clean UI. The "ghost" appears when a flag shows up.
 - [ ] I. Kiro features for judging. Technical implementation is worth 20% and scores how well Kiro was used.
   - Add 2 or 3 agent hooks, for example: run the tests when a check file is saved, and update the README when the API changes.
   - Add property-based tests for the signal-combining logic. For example, a single weak signal must never produce "Needs review", and adding a signal never lowers the concern level.

@@ -72,9 +72,9 @@ function mismatchRuns(compared: Array<VoiceWindow & { similarity: number }>, t: 
     if (run.length >= t.minRunWindows) {
       const sims = run.map((w) => w.similarity);
       const avg = mean(sims);
-      const strong = run.length >= t.strongRunWindows && avg < t.strongBelow;
       const startSec = run[0].startSec;
       const endSec = run[run.length - 1].endSec;
+      const strong = endSec - startSec >= t.strongRunSec && avg < t.strongBelow;
       signals.push({
         check: "sameperson",
         kind: "voice_mismatch",

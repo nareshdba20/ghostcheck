@@ -68,6 +68,15 @@ describe("same-person scoring", () => {
     expect(kinds([0.05, 0.04, 0.06, 0.03, 0.05, 0.02, 0.04, 0.05])).toEqual(["voice_mismatch"]);
   });
 
+  it("gives high confidence to a clear mismatch covering at least 24 seconds, medium to a shorter one", () => {
+    // 6 windows: 0..28 s
+    const long = scoreVoiceWindows(windows([0.1, 0.12, 0.08, 0.1, 0.11, 0.09])).signals[0];
+    expect(long.confidence).toBe("high");
+    // 4 windows: 0..20 s
+    const short = scoreVoiceWindows(windows([0.1, 0.12, 0.08, 0.1])).signals[0];
+    expect(short.confidence).toBe("medium");
+  });
+
   it("does not call a gradual drift within 'match' a swap", () => {
     expect(kinds([0.8, 0.75, 0.7, 0.65, 0.6, 0.55, 0.5, 0.45])).toEqual([]);
   });

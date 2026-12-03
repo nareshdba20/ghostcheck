@@ -83,7 +83,7 @@ export function scoreInterview(input: SpoofWindow[], t: Thresholds = REAL_PERSON
         check: "realperson",
         kind: "synthetic_voice",
         score: round(0.5 * clamp01((t.syntheticBelow - avg) / (t.syntheticBelow - t.strongBelow)) + 0.5 * clamp01(run.length / t.strongRunWindows), 2),
-        confidence: run.length >= t.strongRunWindows && avg < t.strongBelow ? "high" : "medium",
+        confidence: endSec - startSec >= t.strongRunSec && avg < t.strongBelow ? "high" : "medium",
         startSec,
         endSec,
         reason: `From ${formatTime(startSec)} to ${formatTime(endSec)} the voice sounds synthetic or machine-generated (${run.length} stretches in a row; average model score ${avg.toFixed(1)}, where below ${t.syntheticBelow} leans synthetic).`,
