@@ -1,0 +1,32 @@
+/* Plain base styles. Task H adds the Halloween theme on top of these class names. */
+:root {
+  --bg: #fafafa;
+  --text: #1b1b1f;
+  --muted: #5d5d66;
+  --card: #ffffff;
+  --line: #dcdce2;
+  --accent: #5b3fd1;
+  --danger: #b3261e;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.5; }
+main { max-width: 720px; margin: 0 auto; padding: 2.5rem 1rem 4rem; }
+h1 { margin: 0 0 0.25rem; font-size: 1.9rem; }
+h2 { margin: 0 0 0.25rem; font-size: 1.15rem; }
+a { color: var(--accent); }
+.lede { color: var(--muted); margin: 0 0 1.5rem; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1.1rem 1.25rem; margin-bottom: 1rem; }
+.hint { color: var(--muted); font-size: 0.92rem; margin: 0.25rem 0 0.75rem; }
+.prompt { background: #f3f0ff; border-left: 3px solid var(--accent); padding: 0.6rem 0.8rem; margin: 0 0 0.75rem; font-size: 0.95rem; }
+.row { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+.field { display: block; width: 100%; padding: 0.55rem 0.7rem; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+.btn { font: inherit; padding: 0.55rem 1rem; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; text-decoration: none; display: inline-block; }
+.btn.secondary { background: transparent; color: var(--accent); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.error { color: var(--danger); margin: 0.75rem 0 0; }
+.consent { display: flex; gap: 0.6rem; align-items: flex-start; }
+.consent input { margin-top: 0.3rem; }
+audio { width: 100%; margin-top: 0.6rem; }
+progress { width: 100%; height: 1rem; accent-color: var(--accent); }
+.rec-dot { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--danger); margin-right: 0.4rem; animation: pulse 1s infinite; }
+@keyframes pulse { 50% { opacity: 0.3; } }

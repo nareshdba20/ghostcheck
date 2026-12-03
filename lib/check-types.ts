@@ -1,0 +1,31 @@
+export type CheckStatus = "uploaded" | "analysing" | "done" | "error";
+
+/** Shown as a progress bar while the worker scores windows. */
+export interface CheckProgress {
+  /** Plain-language step name, for example "Checking for synthetic speech". */
+  stage: string;
+  done: number;
+  total: number;
+}
+
+export interface AudioInfo {
+  /** File name inside the check's folder. Always a 16 kHz mono 16-bit WAV. */
+  file: string;
+  durationSec: number;
+}
+
+/** One check: an enrollment clip plus an interview recording, and where the analysis has got to. */
+export interface CheckRecord {
+  id: string;
+  /** Optional name the recruiter typed, to tell checks apart. */
+  label?: string;
+  createdAt: string;
+  /** When the person who uploaded confirmed everyone in the recordings agreed to the check. */
+  consentAt: string;
+  status: CheckStatus;
+  progress?: CheckProgress;
+  /** Set when status is "error". Plain language, no technical detail. */
+  error?: string;
+  enrollment: AudioInfo;
+  interview: AudioInfo;
+}
