@@ -1,4 +1,12 @@
+import type { CheckOutput } from "../checks/types";
+
 export type CheckStatus = "uploaded" | "analysing" | "done" | "error";
+
+/** Everything the worker measured for one check. Saved next to the recordings as results.json. */
+export interface AnalysisResults {
+  finishedAt: string;
+  outputs: CheckOutput[];
+}
 
 /** Shown as a progress bar while the worker scores windows. */
 export interface CheckProgress {

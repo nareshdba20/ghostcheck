@@ -70,7 +70,7 @@ export function NewCheckForm() {
 
       <AudioSlot
         title="2. Interview recording"
-        hint={`The interview audio to check. ${LIMITS.interview.minSec} seconds to ${LIMITS.interview.maxSec / 60} minutes. For a quick demo, 30 to 60 seconds is plenty.`}
+        hint={`The interview audio to check, ideally only the candidate's side (the interviewer's voice can look like a different person). ${LIMITS.interview.minSec} seconds to ${LIMITS.interview.maxSec / 60} minutes. For a quick demo, 30 to 60 seconds is plenty.`}
         maxSec={LIMITS.interview.maxSec}
         canRecord={consent}
         file={interview}

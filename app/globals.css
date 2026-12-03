@@ -28,5 +28,7 @@ a { color: var(--accent); }
 .consent input { margin-top: 0.3rem; }
 audio { width: 100%; margin-top: 0.6rem; }
 progress { width: 100%; height: 1rem; accent-color: var(--accent); }
+.flag { border-top: 1px solid var(--line); padding-top: 0.6rem; margin-top: 0.6rem; }
+.flag p { margin: 0.2rem 0; }
 .rec-dot { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--danger); margin-right: 0.4rem; animation: pulse 1s infinite; }
 @keyframes pulse { 50% { opacity: 0.3; } }

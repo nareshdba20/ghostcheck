@@ -28,6 +28,14 @@ npm run models           # one-time download of the two ONNX models (about 1.3 G
 npm run smoke            # loads both models and checks they work (takes 1-2 minutes)
 npm test                 # unit tests
 npm run dev              # the web app
+npm run worker           # the analysis worker: run it next to the web app, in a second terminal
+```
+
+The worker is a separate long-running process. It loads the models once, keeps them in memory, and analyses uploaded checks one at a time. Both processes share the `data/` folder.
+
+To try the checks on two files without the web app, and to see every window's score:
+```bash
+npm run analyse -- enrollment.m4a interview.webm
 ```
 See `models/README.md` for where the models come from and how they are used.
 

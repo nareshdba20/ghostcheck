@@ -7,7 +7,7 @@ The full list below won't fit in one day. Build only this, in this order:
 - [x] A. Scaffold a Next.js and TypeScript app, add an MIT LICENSE and `.env.example`. Keep `.kiro/` committed.
 - [x] B. A model download script for Spectra-AASIST3 and ECAPA-TDNN (ONNX). Load both with onnxruntime-node in a small worker, and smoke-test them.
 - [x] C. A "New check" page. The recruiter uploads two audio files: the enrollment clip (about 20 seconds) and the interview recording. Optionally, the browser records them directly with MediaRecorder.
-- [ ] D. Same-person check: ECAPA embeddings in 8-second windows, compared with the enrollment, with several windows in a row needed before flagging. Also flag a swap point.
+- [x] D. Same-person check: ECAPA embeddings in 8-second windows, compared with the enrollment, with several windows in a row needed before flagging. Also flag a swap point.
 - [ ] E. Real-person check: AASIST3 synthetic-voice scores in 4-second windows, with several in a row needed before flagging.
 - [ ] F. Own-answers check (if time allows): Amazon Transcribe word timings, then an even-delay check on answer starts.
 - [ ] G. Trust report page:

@@ -6,7 +6,7 @@
 import { randomUUID } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import type { CheckRecord } from "./check-types";
+import type { AnalysisResults, CheckRecord } from "./check-types";
 
 const ID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
@@ -63,6 +63,24 @@ export function updateCheck(id: string, patch: Partial<Omit<CheckRecord, "id">>)
   const next = { ...current, ...patch };
   writeMeta(next);
   return next;
+}
+
+export function writeResults(id: string, results: AnalysisResults): void {
+  const dir = checkDir(id);
+  const temp = join(dir, `results.${process.pid}.tmp`);
+  writeFileSync(temp, JSON.stringify(results, null, 2));
+  renameSync(temp, join(dir, "results.json"));
+}
+
+export function readResults(id: string): AnalysisResults | null {
+  if (!isValidCheckId(id)) return null;
+  const path = join(checkDir(id), "results.json");
+  if (!existsSync(path)) return null;
+  try {
+    return JSON.parse(readFileSync(path, "utf8")) as AnalysisResults;
+  } catch {
+    return null;
+  }
 }
 
 /** Oldest first, so a worker handles checks in the order they arrived. */
