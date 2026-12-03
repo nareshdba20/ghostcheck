@@ -17,3 +17,5 @@ recordings/
 next-env.d.ts
 # uploaded recordings and check results: never committed
 data/
+# hackathon rules PDF: kept locally, never published
+/Kiroween 2026_*.pdf

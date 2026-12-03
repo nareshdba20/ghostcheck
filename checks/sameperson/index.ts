@@ -4,6 +4,7 @@ import { SAME_PERSON } from "../../config/thresholds";
 import { cosineSimilarity, type SpeakerModel } from "../../worker/onnx-models";
 import { speechProfile, speechSeconds } from "../../worker/vad";
 import { round } from "../format";
+import { windowSpans } from "../windows";
 import type { CheckOutput, OnProgress } from "../types";
 import { scoreVoiceWindows, type VoiceWindow } from "./score";
 
@@ -19,16 +20,7 @@ interface Span {
   speechSec: number;
 }
 
-/** Window positions over a recording. The last window is pulled back to end exactly at the end of the audio. */
-export function windowSpans(durationSec: number, windowSec: number, hopSec: number): Array<{ startSec: number; endSec: number }> {
-  if (durationSec <= windowSec) return [{ startSec: 0, endSec: durationSec }];
-  const spans: Array<{ startSec: number; endSec: number }> = [];
-  let start = 0;
-  for (; start + windowSec <= durationSec; start += hopSec) spans.push({ startSec: start, endSec: start + windowSec });
-  const lastEnd = spans[spans.length - 1].endSec;
-  if (durationSec - lastEnd > 1) spans.push({ startSec: durationSec - windowSec, endSec: durationSec });
-  return spans;
-}
+export { windowSpans };
 
 function spansWithSpeech(audio: Float32Array, sampleRate: number): Span[] {
   const profile = speechProfile(audio, sampleRate);

@@ -33,13 +33,32 @@ export function audioPath(id: string, file: string): string {
   return join(checkDir(id), file);
 }
 
+const sleepSync = (ms: number) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+
+/**
+ * Write to a temporary file, then rename it over the target, so readers never see a half-written file.
+ * On Windows the rename fails with EPERM/EBUSY while another process (the web server) is reading the
+ * target, so it is retried for up to about half a second.
+ */
+function writeAtomic(target: string, text: string): void {
+  const temp = `${target}.${process.pid}.tmp`;
+  writeFileSync(temp, text);
+  for (let attempt = 0; ; attempt++) {
+    try {
+      renameSync(temp, target);
+      return;
+    } catch (err) {
+      const code = (err as NodeJS.ErrnoException).code;
+      if ((code !== "EPERM" && code !== "EBUSY" && code !== "EACCES") || attempt >= 25) throw err;
+      sleepSync(20);
+    }
+  }
+}
+
 function writeMeta(record: CheckRecord): void {
   const dir = checkDir(record.id);
   mkdirSync(dir, { recursive: true });
-  const target = join(dir, "meta.json");
-  const temp = join(dir, `meta.${process.pid}.tmp`);
-  writeFileSync(temp, JSON.stringify(record, null, 2));
-  renameSync(temp, target); // readers never see a half-written file
+  writeAtomic(join(dir, "meta.json"), JSON.stringify(record, null, 2));
 }
 
 export function createCheck(record: CheckRecord): void {
@@ -66,10 +85,7 @@ export function updateCheck(id: string, patch: Partial<Omit<CheckRecord, "id">>)
 }
 
 export function writeResults(id: string, results: AnalysisResults): void {
-  const dir = checkDir(id);
-  const temp = join(dir, `results.${process.pid}.tmp`);
-  writeFileSync(temp, JSON.stringify(results, null, 2));
-  renameSync(temp, join(dir, "results.json"));
+  writeAtomic(join(checkDir(id), "results.json"), JSON.stringify(results, null, 2));
 }
 
 export function readResults(id: string): AnalysisResults | null {

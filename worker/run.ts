@@ -4,7 +4,7 @@
 //   npm run worker -- --once  analyse whatever is waiting, then exit (handy for testing)
 import { audioPath, listChecks, readCheck, updateCheck, writeResults } from "../lib/check-store";
 import { SAMPLE_RATE } from "./onnx-models";
-import { analyse, speakerModel } from "./pipeline";
+import { analyse, warmModels } from "./pipeline";
 import { readWav } from "./wav";
 
 const POLL_MS = 2000;
@@ -34,7 +34,12 @@ async function processCheck(id: string): Promise<void> {
       const now = Date.now();
       if (now - lastWrite < PROGRESS_EVERY_MS && p.done !== p.total && p.done !== 0) return;
       lastWrite = now;
-      updateCheck(id, { progress: p });
+      try {
+        updateCheck(id, { progress: p });
+      } catch (err) {
+        // progress is only for the progress bar: a failed write must never stop the analysis
+        console.warn(`[worker] ${id}: could not save progress (${err instanceof Error ? err.message : err})`);
+      }
     });
 
     writeResults(id, { finishedAt: new Date().toISOString(), outputs });
@@ -59,7 +64,9 @@ async function main(): Promise<void> {
     if (c.status === "analysing") updateCheck(c.id, { status: "uploaded", progress: undefined });
   }
 
-  await speakerModel(); // load up front, so the first check doesn't wait
+  // Load the models once, up front, and keep them in memory (about 2 minutes, once per start-up).
+  // Uploads that arrive meanwhile wait in the queue.
+  await warmModels();
   console.log(`[worker] ready. Watching for uploads${once ? " (single pass)" : ""}.`);
 
   for (;;) {

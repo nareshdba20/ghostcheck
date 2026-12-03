@@ -1,5 +1,8 @@
 // A simple loudness-based speech detector. It answers "how many seconds of speech are in this stretch?"
 // so that silence, pauses and room noise are never compared as if they were a voice.
+// It judges loudness relative to the recording's own quiet parts, so audio with no quiet parts at all
+// (a steady tone, or speech buried in loud constant noise) counts as little or no speech. The checks
+// then report "Couldn't check" rather than flag anything, which is the safe direction.
 import { VOICE_ACTIVITY } from "../config/thresholds";
 
 export interface SpeechProfile {

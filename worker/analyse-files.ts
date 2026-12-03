@@ -2,6 +2,8 @@
 // the checks on your own recordings and to tune config/thresholds.ts.
 //   npm run analyse -- enrollment.m4a interview.webm
 //   npm run analyse -- enrollment.wav interview.wav --json     (machine-readable output)
+//   npm run analyse -- enrollment.wav interview.wav --voice-only (skip the synthetic-voice check, which
+//                                                                takes 1-2 minutes to load)
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -28,11 +30,16 @@ async function main(): Promise<void> {
     const enrollment = await load(files[0], temp, "enrollment");
     const interview = await load(files[1], temp, "interview");
     let lastStage = "";
-    const outputs = await analyse(enrollment, interview, (p) => {
-      if (p.stage !== lastStage) process.stderr.write(`\n${p.stage}\n`);
-      lastStage = p.stage;
-      if (p.total) process.stderr.write(`\r  ${p.done} / ${p.total}`);
-    });
+    const outputs = await analyse(
+      enrollment,
+      interview,
+      (p) => {
+        if (p.stage !== lastStage) process.stderr.write(`\n${p.stage}\n`);
+        lastStage = p.stage;
+        if (p.total) process.stderr.write(`\r  ${p.done} / ${p.total}`);
+      },
+      args.includes("--voice-only") ? { checks: ["sameperson"] } : {},
+    );
     process.stderr.write("\n");
 
     if (args.includes("--json")) {

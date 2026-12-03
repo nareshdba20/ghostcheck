@@ -18,6 +18,37 @@ export const VOICE_ACTIVITY = {
   noisePercentile: 0.1,
 } as const;
 
+/**
+ * Real-person check: does the voice sound synthetic? (Spectra-AASIST3)
+ * The value per window is the model's "real" logit minus its "synthetic" logit. Positive sounds real.
+ *
+ * Measured per 4 s window (Dec 3), with this project's preprocessing:
+ *   real reader, clean (LibriVox, 3 clips, 32 windows) ........ +6.2 to +20.2
+ *   other real speakers (LibriSpeech + VoxCeleb, 10 windows) ... +0.5 to +20.4
+ *   SAME real reader at phone quality (8 kHz, 12 kbps Opus, noise, 14 windows) ... -1.8 to +3.0   <- closest to the line
+ *   Windows text-to-speech, 2 voices (14 windows) ............. -4.6 to -7.6
+ *   text-to-speech at phone quality (7 windows) ................ -5.3 to -7.2
+ * Not yet measured: modern neural TTS (Amazon Polly, ElevenLabs), voice clones, real calls on bad lines.
+ */
+export const REAL_PERSON = {
+  /** A window below this counts as "synthetic". Sits between phone-quality real speech (-1.8) and TTS (-4.6). */
+  syntheticBelow: -3,
+  /** A window at or above this counts as "real". Between the two is "unclear" and never flags. */
+  realAbove: 0,
+  /** Requirement 5.2: flag only when this many scored windows in a row are "synthetic" (3 = about 12 s). */
+  minRunWindows: 3,
+  /** A run this long, with an average below strongBelow, is "high" confidence. */
+  strongRunWindows: 5,
+  strongBelow: -5,
+  /** A window is scored only if at least half of it is speech. */
+  minSpeechFraction: 0.5,
+  /** Audio longer than this (seconds) only has every second window scored, to halve the time. */
+  longAudioSec: 60,
+  /** The enrollment is flagged when at least this many of its windows, and at least this share, sound synthetic. */
+  enrollmentMinSyntheticWindows: 2,
+  enrollmentSyntheticShare: 0.5,
+} as const;
+
 /** Same-person check: does the interview voice match the enrollment voice? (ECAPA-TDNN, cosine similarity) */
 export const SAME_PERSON = {
   /** Requirement 4.2: 8-second windows. A 4-second hop means each moment is covered by two windows. */

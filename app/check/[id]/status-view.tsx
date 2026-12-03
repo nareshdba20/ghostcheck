@@ -45,7 +45,9 @@ export function StatusView({ initial }: { initial: View }) {
           {check.status === "uploaded" && (
             <>
               <h2>Recordings received</h2>
-              <p className="hint">Waiting for the analysis worker to pick this up.</p>
+              <p className="hint">
+                Waiting for the analysis worker. If it has just started, it needs about 2 minutes to load its models first.
+              </p>
               <progress />
             </>
           )}
