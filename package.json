@@ -10,7 +10,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "start": "node scripts/start-local.mjs",
+    "start:web": "next start",
     "typecheck": "tsc --noEmit",
     "models": "tsx models/download.ts",
     "smoke": "tsx worker/smoke-test.ts",

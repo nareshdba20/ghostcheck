@@ -20,7 +20,11 @@ The full list below won't fit in one day. Build only this, in this order:
   - Add 2 or 3 agent hooks, for example: run the tests when a check file is saved, and update the README when the API changes.
   - Add property-based tests for the signal-combining logic. For example, a single weak signal must never produce "Needs review", and adding a signal never lowers the concern level.
   - Note what each Kiro feature did, for the write-up.
-- [ ] J. Deploy to a public URL that judges can use (required). The models need about 2 GB of RAM, so use a small server or container rather than serverless. Include a sample enrollment and interview pair in the app, so judges can click "Try a sample" without recording anything.
+- [x] J. Run locally. GhostCheck stays a local project.
+  - The README has clear steps for a fresh clone on Windows: what to install, downloading the models (about 2 GB of RAM needed to run them), `npm install`, the start command, and the local address to open.
+  - One start command (`npm start`) runs the web app and the analysis worker together.
+  - Test the steps from a fresh clone in a separate folder, exactly as written.
+  - OUT OF SCOPE (owner's choice): the old step "deploy to a public URL that judges can use" on a server or container, and the "Try a sample" button that went with it. No server, AWS Lightsail, EC2 or container hosting.
 - [ ] K. Demo and submission:
   - three consented recordings by the team: a normal one, one where a person swaps mid-way, and one with Amazon Polly synthetic voice played in
   - a video under 3 minutes on YouTube

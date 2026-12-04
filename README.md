@@ -25,27 +25,56 @@ Not built yet: face checks, and the hidden-AI-helper ("own answers") check, whic
 3. Read `docs/PRIOR_RESEARCH.md`, which covers what was already tested on real audio.
 4. Work through `.kiro/specs/ghostcheck-mvp/tasks.md` in order.
 
-## Run it
-Needs Node 20 or newer.
-```bash
-npm install
-cp .env.example .env     # fill in values only if you use the AWS steps
-npm run models           # one-time download of the two ONNX models (about 1.3 GB)
-npm run smoke            # loads both models and checks they work (takes 1-2 minutes)
-npm test                 # unit and property-based tests
-npm run dev              # the web app
-npm run worker           # the analysis worker: run it next to the web app, in a second terminal
+## Run it locally (Windows, fresh clone)
+
+GhostCheck runs on your own computer. Nothing is hosted, and no accounts or API keys are needed.
+
+**You need**
+- **Windows 10 or 11, 64-bit**, with an internet connection for the first setup.
+- **About 2 GB of free RAM** while it runs. The synthetic-voice model alone uses about 1.7 GB.
+- **About 3 GB of free disk space**: 1.3 GB of models plus about 1 GB of packages.
+- **Node.js 20 or newer.** Get the LTS installer from <https://nodejs.org>; npm comes with it.
+- **Git for Windows**, from <https://git-scm.com/download/win>.
+
+Check both in a new terminal: `node -v` should print `v20` or higher, and `git --version` should print a version.
+
+**Steps** (PowerShell or Command Prompt)
+```powershell
+git clone https://github.com/nareshdba20/ghostcheck.git
+cd ghostcheck
+npm install          # 2-5 minutes; also downloads ffmpeg
+npm run models       # once: downloads the two models (about 1.3 GB) and checks each file's SHA-256
+npm run build        # once, and again after pulling changes
+npm start            # starts the web app and the analysis worker together
 ```
 
-The worker is a separate long-running process. It loads the models once, keeps them in memory, and analyses uploaded checks one at a time. Both processes share the `data/` folder.
+Then open **<http://localhost:3000>** in your browser and click **Start a check**.
 
-To try the checks on two files without the web app, and to see every window's score:
-```bash
-npm run analyse -- enrollment.m4a interview.webm
+- **Model loading:** the worker needs 1 to 2 minutes to load its models after `npm start`. The terminal shows `[worker] ready. Watching for uploads.` when it's done. A check uploaded before then waits in the queue and starts on its own.
+- **Analysis time:** a 60-second interview takes about 1 to 2 minutes to analyse on a laptop CPU.
+- **Stopping:** press **Ctrl+C** in the terminal. This stops both the web app and the worker.
+- **No `.env` is needed.** To change a setting, copy `.env.example` to `.env`; `npm start` reads it for both processes.
+
+**If something goes wrong**
+- **`npm` "cannot be loaded because running scripts is disabled"** (PowerShell): use Command Prompt instead, or run `npm.cmd` instead of `npm`. You can also allow local scripts once with `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
+- **`EADDRINUSE: address already in use :::3000`:** another program is using port 3000. Docker Desktop and other dev servers often do. Run `$env:PORT=3001; npm start` in PowerShell, or `set PORT=3001&& npm start` in Command Prompt, then open <http://localhost:3001>.
+- **`The models are missing`:** run `npm run models`. It skips files that are already downloaded, so you can rerun it after an interrupted download.
+- **`The web app is not built yet`:** run `npm run build`.
+- **The worker stops while loading the models:** the computer is probably short of memory. Close other programs and run `npm start` again.
+
+Uploaded audio and check results are stored in `data/` (or `DATA_DIR`), which is git-ignored. No candidate data is ever committed. Delete the `data` folder to remove every check.
+
+## For developers
+```powershell
+npm test                 # unit and property-based tests (about 2 seconds)
+npm run typecheck
+npm run smoke            # loads both models and checks they work (1-2 minutes)
+npm run dev              # web app with hot reload ...
+npm run worker           # ... and the worker, in a second terminal
+npm run analyse -- enrollment.m4a interview.webm   # run the checks on two files, print every window's score
 ```
-See `models/README.md` for where the models come from and how they are used.
 
-Open `/check/new` to upload or record the two clips. Uploaded audio and check results are stored in `data/` (or `DATA_DIR`), which is git-ignored. No candidate data is ever committed.
+The worker is a separate long-running process. It loads the models once, keeps them in memory, and analyses uploaded checks one at a time. The web app and the worker share the `data/` folder. See `models/README.md` for where the models come from and how they are used.
 
 ## API
 

@@ -59,17 +59,33 @@ async function sha256Of(path: string): Promise<string> {
 
 const mb = (n: number) => `${(n / 1024 / 1024).toFixed(1)} MB`;
 
+/**
+ * Downloads to `<dest>.part`, then checks the SHA-256 and renames. If a `.part` file is left from an
+ * interrupted download, it continues from where it stopped (HTTP Range request) instead of starting again.
+ */
 async function download(file: ModelFile, dest: string): Promise<void> {
+  const part = `${dest}.part`;
+  const hash = createHash("sha256");
+  const existing = existsSync(part) ? statSync(part).size : 0;
+  const resumeFrom = existing > 0 && existing < file.bytes ? existing : 0;
+  if (existing && !resumeFrom) rmSync(part, { force: true });
+
   const headers: Record<string, string> = {};
   if (process.env.HF_TOKEN) headers.Authorization = `Bearer ${process.env.HF_TOKEN}`; // optional, only for rate limits
+  if (resumeFrom) headers.Range = `bytes=${resumeFrom}-`;
   const res = await fetch(file.url, { headers, redirect: "follow" });
   if (!res.ok || !res.body) throw new Error(`download failed: HTTP ${res.status} for ${file.url}`);
 
-  const part = `${dest}.part`;
-  const hash = createHash("sha256");
-  let got = 0;
-  let lastShown = 0;
-  const out = createWriteStream(part);
+  // 206 = the server sent only the rest of the file; 200 = it sent the whole file, so start again
+  const resuming = resumeFrom > 0 && res.status === 206;
+  if (resuming) {
+    console.log(`         continuing from ${mb(resumeFrom)}`);
+    // the hash has to cover the bytes already on disk too; update() keeps the hash open for the rest
+    for await (const chunk of createReadStream(part)) hash.update(chunk as Buffer);
+  }
+  let got = resuming ? resumeFrom : 0;
+  let lastShown = got;
+  const out = createWriteStream(part, { flags: resuming ? "a" : "w" });
   const body = Readable.fromWeb(res.body as import("node:stream/web").ReadableStream);
   body.on("data", (chunk: Buffer) => {
     hash.update(chunk);
