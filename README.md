@@ -16,7 +16,18 @@ Built for the Kiroween 2026 hackathon, in Kiro, from the spec in `.kiro/specs/gh
 - **Real voice:** does the voice sound synthetic?
 - **Trust report:** "No concerns", "Needs review" or "Couldn't check", with a timeline, evidence and innocent explanations for every flag, plus the recruiter's own review.
 
-Not built yet: face checks, and the hidden-AI-helper ("own answers") check, which needs Amazon Transcribe.
+## Roadmap (not built yet)
+
+**These are planned. None of them are in the current build.**
+
+- **ID photo and face match.**
+  - Compare a government ID photo or an enrollment selfie with interview video frames, using Amazon Rekognition CompareFaces.
+  - Face data is biometric data, so this needs explicit, written consent before capture, a published retention schedule, and deletion when the hiring process ends. That's what Illinois BIPA and the GDPR (special-category data) require.
+  - The match would be shown as evidence for a person, never as a decision.
+- **Face liveness.** Run Amazon Rekognition Face Liveness at enrollment and at the start of the interview, to catch photos, replayed video and face-swap deepfakes.
+- **"Hand over face" and "turn your head" prompts during the interview.** Some real-time face-swap tools still glitch when the face is partly covered or seen in profile. Short prompts at random moments, with an accessible alternative for candidates who can't do them, would give a person something concrete to look at.
+- **Eye-gaze and answer-timing signals.** These include eyes moving as if reading, and the same length of pause before every answer. They would be shown only as **"worth a follow-up question"**, never as a flag that changes the status. Nervousness, glasses, second monitors and neurodivergent speaking styles can all produce them.
+- **Detecting hidden AI helpers like Cluely.** These tools run as separate desktop apps, often hidden from screen sharing. **A web page can't see other apps or windows on the computer**, so this would need an opt-in desktop helper app that the candidate installs and can see working, with clear consent and nothing collected beyond what the check needs.
 
 ## Where to start (for Kiro)
 
